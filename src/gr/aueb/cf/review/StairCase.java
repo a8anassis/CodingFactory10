@@ -1,5 +1,16 @@
 package gr.aueb.cf.review;
 
+/**
+ * Prints a right-aligned staircase of {@code #} characters to standard output.
+ * <p>
+ * For example, for {@code n = 4} the output is:
+ * <pre>
+ *    #
+ *   ##
+ *  ###
+ * ####
+ * </pre>
+ */
 public class StairCase {
 
     public static void main(String[] args) {
