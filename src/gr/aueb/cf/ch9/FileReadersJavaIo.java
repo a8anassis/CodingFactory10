@@ -5,6 +5,7 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.Scanner;
 
 /**
  * Demo of file readers in the java.io package.
@@ -42,6 +43,18 @@ public class FileReadersJavaIo {
             String line;
 
             while ((line = br.readLine()) != null) {        // while not EOF
+                System.out.println(line);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+            throw e;
+        }
+    }
+
+    public static void scannerReader(File file) throws IOException {
+        try (Scanner scanner = new Scanner(file, StandardCharsets.UTF_8)) {
+            while (scanner.hasNextLine()) {
+                String line = scanner.nextLine();
                 System.out.println(line);
             }
         } catch (IOException e) {
