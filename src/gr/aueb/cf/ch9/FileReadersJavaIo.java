@@ -13,7 +13,7 @@ import java.util.Scanner;
 public class FileReadersJavaIo {
 
     public static void main(String[] args) {
-        File file = new File("C:/Users/a8ana/IdeaProjects/CodingFactory9/src/gr/aueb/cf/cf9/ch9/file.txt");
+        File file = new File("C:/tmp/file.txt");
 
         try {
             bufferedReader(file);
@@ -27,13 +27,13 @@ public class FileReadersJavaIo {
 
     public static void fileReader(String file) throws IOException {
         try (FileReader fr = new FileReader(file, StandardCharsets.UTF_8)) {
-            int bytesRead = 0;
+            int ord = 0;    // ordinal value of the character
 
-            while ((bytesRead = fr.read()) != -1) {     // while not EOF
-                System.out.print((char) bytesRead);
+            while ((ord = fr.read()) != -1) {     // while not EOF
+                System.out.print((char) ord);
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Κάποιο λάθος συνέβη κατά την ανάγνωση");
             throw e;
         }
     }
@@ -46,19 +46,21 @@ public class FileReadersJavaIo {
                 System.out.println(line);
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Κάποιο λάθος συνέβη κατά την ανάγνωση");
             throw e;
         }
     }
 
+    // προτιμάμε τον BufferedReader για καθαρή ανάγνωση γραμμών και τον Scanner για parsing
     public static void scannerReader(File file) throws IOException {
         try (Scanner scanner = new Scanner(file, StandardCharsets.UTF_8)) {
-            while (scanner.hasNextLine()) {
-                String line = scanner.nextLine();
-                System.out.println(line);
+            while (scanner.hasNext()) {
+                String token = scanner.next();
+                // Do something with the token
+                System.out.println(token);
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Κάποιο λάθος συνέβη κατά την ανάγνωση");
             throw e;
         }
     }
