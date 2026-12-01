@@ -24,6 +24,14 @@ public class FileWritersJavaIo {
         }
     }
 
+    /*
+      Για απλή, γρήγορη εγγραφή κειμένου σε αρχείο (ειδικά με append ή πολλά writes):
+      BufferedWriter (ή Files.newBufferedWriter(...)).
+      Για μορφοποιημένο κείμενο (printf, println με διάφορους τύπους):
+      PrintWriter (ιδανικά με StandardCharsets.UTF_8 και τυλιγμένο με BufferedWriter
+      αν γράφεις πολλά δεδομένα).
+     */
+
     public static void fileWriter(String file) throws IOException {
         try (FileWriter fw = new FileWriter(file, StandardCharsets.UTF_8, true)) {
             fw.write("Γειά σου World!");
@@ -67,6 +75,14 @@ public class FileWritersJavaIo {
 
     public static void sayHello(PrintStream ps) {
         ps.println("Hello Coding!");
+    }
+
+    // Συνδυάζεις τις εύκολες μεθόδους μορφοποίησης (println, printf) με το buffering.
+    public static void bufferedPrintWriter(File file) throws IOException {
+        try (PrintWriter pw = new PrintWriter(
+                new BufferedWriter(new FileWriter(file, StandardCharsets.UTF_8, true)), true)) {
+            pw.println("Hello World!");
+        }
     }
 
 }
