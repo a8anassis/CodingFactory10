@@ -12,13 +12,13 @@ import java.nio.file.StandardOpenOption;
 public class NioReadWrite {
 
     public static void main(String[] args) {
-        Path source = Path.of("C:/Users/a8ana/IdeaProjects/CodingFactory9/src/gr/aueb/cf/cf9/ch9/aueb.jpg");
-        Path target = Path.of("C:/Users/a8ana/IdeaProjects/CodingFactory9/src/gr/aueb/cf/cf9/ch9/aueb-copy.jpg");
-        Path textTarget = Path.of("C:/Users/a8ana/IdeaProjects/CodingFactory9/src/gr/aueb/cf/cf9/ch9/nio-hello.txt");
+        Path source = Path.of("C:/tmp/logo.png");
+        Path target = Path.of("C:/tmp/logo-copy.png");
+        Path txtFd = Path.of("C:/tmp/file11.txt");
 
         try {
-            textWriter(textTarget);
-            textReader(textTarget);
+            textWriter(txtFd);
+            textReader(txtFd);
             binaryReadWrite(source, target);
         } catch (IOException e) {
             System.out.println("Κάποιο λάθος συνέβη.");
@@ -26,13 +26,22 @@ public class NioReadWrite {
     }
 
     public static void textWriter(Path path) throws IOException {
-        Files.createDirectories(path.getParent());
+        if (path.getParent() != null) {
+            Files.createDirectories(path.getParent());
+        }
+
+        // Η εντολή Files.createDirectories(path.getParent());
+        // δημιουργεί όλους τους γονικούς φακέλους (συμπεριλαμβανομένων τυχόν ενδιάμεσων
+        // φακέλων που δεν υπάρχουν ακόμη) που βρίσκονται πάνω από το path, ώστε να είναι
+        // έτοιμη η διαδρομή για τη δημιουργία ή εγγραφή ενός αρχείου.
         Files.writeString(
                 path,
-                "Hello Coding",
+                "Hello Coding Factory!\n",
                 StandardCharsets.UTF_8,
                 StandardOpenOption.CREATE,
                 StandardOpenOption.APPEND
+//                StandardOpenOption.WRITE,
+//                StandardOpenOption.TRUNCATE_EXISTING
         );
     }
 
